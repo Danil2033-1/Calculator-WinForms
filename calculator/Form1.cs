@@ -74,9 +74,23 @@ namespace CalculatorPNumber
             txtDisplay.Text = editor.Backspace();
         }
 
+        private void btnSign_Click(object sender, EventArgs e)
+        {
+            // Меняем знак строки в редакторе и сразу выводим обновленный текст на дисплей
+            txtDisplay.Text = editor.ChangeSign();
+        }
+
         private void btnCE_Click(object sender, EventArgs e)
         {
+            // Очищаем только строку в редакторе
             txtDisplay.Text = editor.Clear();
+        }
+
+        private void btnC_Click(object sender, EventArgs e)
+        {
+            // Полностью очищаем редактор строк
+            txtDisplay.Text = editor.Clear();
+            // Полностью сбрасываем состояние процессора (зануляем операнды и операцию)
             processor.Reset();
         }
 
@@ -84,12 +98,27 @@ namespace CalculatorPNumber
 
         private void Operation_Click(object sender, EventArgs e)
         {
-            // 1. Сохраняем текущее число как левый операнд
-            double currentVal = PConverter.PStringToDouble(txtDisplay.Text, currentBase);
-            processor.LeftOp = new TPNumber(currentVal, currentBase, currentPrecision);
-
-            // 2. Определяем операцию
             Button btn = (Button)sender;
+            double currentVal = PConverter.PStringToDouble(txtDisplay.Text, currentBase);
+
+            // ЕСЛИ операция уже была выбрана ранее (например, мы нажали '+' а теперь жмем '*')
+            if (processor.Operation != TProcessor.TOperation.None)
+            {
+                // 1. Загружаем то, что на экране, как правый операнд
+                processor.RightOp = new TPNumber(currentVal, currentBase, currentPrecision);
+                // 2. Считаем промежуточный результат (например, 2 + 2)
+                processor.Calculate();
+                // 3. Выводим этот промежуточный результат на экран
+                txtDisplay.Text = processor.LeftOp.ToPString();
+                editor.NumberStr = txtDisplay.Text;
+            }
+            else
+            {
+                // Если это самая первая операция в примере, просто инициализируем LeftOp
+                processor.LeftOp = new TPNumber(currentVal, currentBase, currentPrecision);
+            }
+
+            // Теперь запоминаем НОВУЮ операцию, которую только что нажали
             switch (btn.Text)
             {
                 case "+": processor.Operation = TProcessor.TOperation.Add; break;
@@ -98,7 +127,7 @@ namespace CalculatorPNumber
                 case "/": processor.Operation = TProcessor.TOperation.Div; break;
             }
 
-            // 3. Очищаем редактор для ввода второго числа
+            // Очищаем редактор для ввода следующего числа
             editor.Clear();
         }
 
@@ -116,6 +145,8 @@ namespace CalculatorPNumber
                 txtDisplay.Text = processor.LeftOp.ToPString();
                 // Синхронизируем редактор с результатом
                 editor.NumberStr = txtDisplay.Text;
+                // Сбрасываем операцию в процессоре, так как вычисление по `=` завершено!
+                processor.Operation = TProcessor.TOperation.None;
             }
             catch (Exception ex)
             {
@@ -160,9 +191,17 @@ namespace CalculatorPNumber
 
         private void btnMR_Click(object sender, EventArgs e)
         {
+            // 1. Достаем чистое число из памяти
             double val = memory.Get();
-            txtDisplay.Text = PConverter.DoubleToPString(val, currentBase, currentPrecision);
-            editor.NumberStr = txtDisplay.Text;
+
+            // 2. Переводим его в P-строку и выводим на дисплей
+            string pStr = PConverter.DoubleToPString(val, currentBase, currentPrecision);
+            txtDisplay.Text = pStr;
+
+            // 3. СИНХРОНИЗИРУЕМ РЕДАКТОР: принудительно заставляем TEditor 
+            // забыть старый ввод и полностью переключиться на это число
+            editor.Clear();
+            editor.NumberStr = pStr;
         }
 
         private void btnMC_Click(object sender, EventArgs e)
@@ -175,6 +214,13 @@ namespace CalculatorPNumber
         {
             double val = PConverter.PStringToDouble(txtDisplay.Text, currentBase);
             memory.Add(val);
+            lblMemory.Visible = true;
+        }
+
+        private void btnMSub_Click(object sender, EventArgs e)
+        {
+            double val = PConverter.PStringToDouble(txtDisplay.Text, currentBase);
+            memory.Sub(val); // Вычитаем из памяти
             lblMemory.Visible = true;
         }
 

@@ -62,12 +62,13 @@
             this.btnClear = new System.Windows.Forms.Button();
             this.btnPoint = new System.Windows.Forms.Button();
             this.menuStrip1 = new System.Windows.Forms.MenuStrip();
+            this.helpText = new System.Windows.Forms.ToolStripMenuItem();
             this.txtDisplay = new System.Windows.Forms.TextBox();
             this.label1 = new System.Windows.Forms.Label();
             this.label2 = new System.Windows.Forms.Label();
             this.btnSign = new System.Windows.Forms.Button();
             this.lblMemory = new System.Windows.Forms.Label();
-            this.helpText = new System.Windows.Forms.ToolStripMenuItem();
+            this.btnMSub = new System.Windows.Forms.Button();
             ((System.ComponentModel.ISupportInitialize)(this.updBase)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.updPrecision)).BeginInit();
             this.menuStrip1.SuspendLayout();
@@ -458,6 +459,7 @@
             this.btnClear.TabIndex = 32;
             this.btnClear.Text = "C";
             this.btnClear.UseVisualStyleBackColor = false;
+            this.btnClear.Click += new System.EventHandler(this.btnC_Click);
             // 
             // btnPoint
             // 
@@ -477,9 +479,16 @@
             this.helpText});
             this.menuStrip1.Location = new System.Drawing.Point(0, 0);
             this.menuStrip1.Name = "menuStrip1";
-            this.menuStrip1.Size = new System.Drawing.Size(828, 28);
+            this.menuStrip1.Size = new System.Drawing.Size(828, 30);
             this.menuStrip1.TabIndex = 34;
             this.menuStrip1.Text = "menuStrip1";
+            // 
+            // helpText
+            // 
+            this.helpText.Name = "helpText";
+            this.helpText.Size = new System.Drawing.Size(81, 26);
+            this.helpText.Text = "Справка";
+            this.helpText.Click += new System.EventHandler(this.helpText_Click);
             // 
             // txtDisplay
             // 
@@ -509,12 +518,14 @@
             // 
             // btnSign
             // 
+            this.btnSign.FlatStyle = System.Windows.Forms.FlatStyle.Popup;
             this.btnSign.Location = new System.Drawing.Point(487, 143);
             this.btnSign.Name = "btnSign";
             this.btnSign.Size = new System.Drawing.Size(75, 23);
             this.btnSign.TabIndex = 38;
             this.btnSign.Text = "+/-";
             this.btnSign.UseVisualStyleBackColor = true;
+            this.btnSign.Click += new System.EventHandler(this.btnSign_Click);
             // 
             // lblMemory
             // 
@@ -526,12 +537,16 @@
             this.lblMemory.Text = "M";
             this.lblMemory.Visible = false;
             // 
-            // helpText
+            // btnMSub
             // 
-            this.helpText.Name = "helpText";
-            this.helpText.Size = new System.Drawing.Size(81, 24);
-            this.helpText.Text = "Справка";
-            this.helpText.Click += new System.EventHandler(this.helpText_Click);
+            this.btnMSub.FlatStyle = System.Windows.Forms.FlatStyle.Popup;
+            this.btnMSub.Location = new System.Drawing.Point(567, 114);
+            this.btnMSub.Name = "btnMSub";
+            this.btnMSub.Size = new System.Drawing.Size(75, 23);
+            this.btnMSub.TabIndex = 40;
+            this.btnMSub.Text = "M-";
+            this.btnMSub.UseVisualStyleBackColor = true;
+            this.btnMSub.Click += new System.EventHandler(this.btnMSub_Click);
             // 
             // Form1
             // 
@@ -539,6 +554,7 @@
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.SystemColors.ButtonFace;
             this.ClientSize = new System.Drawing.Size(828, 450);
+            this.Controls.Add(this.btnMSub);
             this.Controls.Add(this.lblMemory);
             this.Controls.Add(this.btnSign);
             this.Controls.Add(this.label2);
@@ -632,6 +648,7 @@
         private System.Windows.Forms.Button btnSign;
         private System.Windows.Forms.Label lblMemory;
         private System.Windows.Forms.ToolStripMenuItem helpText;
+        private System.Windows.Forms.Button btnMSub;
     }
 }
 

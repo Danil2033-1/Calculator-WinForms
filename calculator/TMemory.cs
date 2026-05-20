@@ -21,7 +21,7 @@ namespace CalculatorPNumber
             _fState = false;
         }
 
-        // Свойство для доступа к состоянию памяти
+        // Свойство для доступа к состоянию памяти, нужно ли показывать буковку "M"
         public bool IsOn => _fState;
 
         // Запись числа в память (MS)
@@ -52,6 +52,13 @@ namespace CalculatorPNumber
             dynamic a = _fNumber;
             dynamic b = val;
             _fNumber = a + b;
+            _fState = true;
+        }
+
+        // Вычитание из числа в памяти (M-)
+        public void Sub(T val)
+        {
+            _fNumber = (dynamic)_fNumber - (dynamic)val;
             _fState = true;
         }
     }
